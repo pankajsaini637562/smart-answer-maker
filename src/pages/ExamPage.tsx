@@ -13,6 +13,7 @@ import { SEO } from '@/components/SEO';
 import { getSheet, saveSheet, saveAttempt, getInProgressAttempt, generateId, saveResult } from '@/lib/storage';
 import { OMRSheet, ExamAttempt, ExamResult, QuestionResult } from '@/types/exam';
 import { toast } from 'sonner';
+import { calculateAccuracy } from '@/lib/examScoring';
 
 const OPTIONS_4 = ['A', 'B', 'C', 'D'];
 const OPTIONS_5 = ['A', 'B', 'C', 'D', 'E'];
@@ -167,7 +168,7 @@ export default function ExamPage() {
       setPendingSubmit(true);
       setShowAnswerKeyInput(true);
     } else {
-      handleSubmit();
+      void handleSubmit();
     }
   };
 
@@ -182,11 +183,11 @@ export default function ExamPage() {
     if (pendingSubmit) {
       setPendingSubmit(false);
       // Small delay to ensure state is updated
-      setTimeout(() => handleSubmitWithKey(answerKey), 100);
+      setTimeout(() => { void handleSubmitWithKey(answerKey); }, 100);
     }
   };
 
-  const handleSubmitWithKey = (answerKey: number[]) => {
+  const handleSubmitWithKey = async (answerKey: number[]) => {
     if (!attempt || !sheet) return;
 
     // Flush any time still counting toward the current question before we score.
@@ -233,7 +234,7 @@ export default function ExamPage() {
 
     const score = Math.max(0, correct * sheet.marksPerQuestion - wrong * sheet.negativeMarking);
     const maxScore = sheet.totalQuestions * sheet.marksPerQuestion;
-    const accuracy = sheet.totalQuestions > 0 ? Math.round((correct / sheet.totalQuestions) * 100) : 0;
+    const accuracy = calculateAccuracy(correct, sheet.totalQuestions);
 
     const result: ExamResult = {
       attemptId: attempt.id,
@@ -264,13 +265,17 @@ export default function ExamPage() {
     };
 
     saveAttempt(completedAttempt);
-    saveResult(result);
-    
-    toast.success('Exam submitted successfully!');
+    const synced = await saveResult(result);
+
+    if (synced) {
+      toast.success('Exam submitted and saved to your account!');
+    } else {
+      toast.warning('Exam saved on this device, but account sync failed. It will retry the next time you sign in.');
+    }
     navigate(`/result/${attempt.id}`);
   };
 
-  const handleSubmit = useCallback(() => {
+  const handleSubmit = useCallback(async () => {
     if (!attempt || !sheet) return;
 
     const answerKey = sheet.answerKey as number[];
@@ -280,7 +285,7 @@ export default function ExamPage() {
       return;
     }
 
-    handleSubmitWithKey(answerKey);
+    await handleSubmitWithKey(answerKey);
   }, [attempt, sheet, timeSpent, navigate]);
 
   if (!sheet || !attempt) {
@@ -405,6 +410,9 @@ export default function ExamPage() {
                 {options.map((option, index) => (
                   <button
                     key={index}
+                    type="button"
+                    aria-label={`Question ${currentQuestion + 1}, option ${option}`}
+                    aria-pressed={attempt.answers[currentQuestion] === index}
                     onClick={() => handleSelectAnswer(index)}
                     className={`omr-bubble ${attempt.answers[currentQuestion] === index ? 'filled animate-fill' : ''}`}
                   >

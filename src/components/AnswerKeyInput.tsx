@@ -29,8 +29,8 @@ export function AnswerKeyInput({ sheet, open, onOpenChange, onSave }: AnswerKeyI
   };
 
   const handleSave = () => {
-    const validAnswers = answers.map(a => a ?? 0);
-    onSave(validAnswers);
+    if (answers.some(a => a === null)) return;
+    onSave(answers as number[]);
     onOpenChange(false);
   };
 
@@ -42,7 +42,7 @@ export function AnswerKeyInput({ sheet, open, onOpenChange, onSave }: AnswerKeyI
         <DialogHeader>
           <DialogTitle>Enter Answer Key</DialogTitle>
           <DialogDescription>
-            Select the correct answer for each question. {filledCount}/{sheet.totalQuestions} answers set.
+            Select every correct answer before saving. {filledCount}/{sheet.totalQuestions} answers set.
           </DialogDescription>
         </DialogHeader>
 
@@ -58,6 +58,8 @@ export function AnswerKeyInput({ sheet, open, onOpenChange, onSave }: AnswerKeyI
                     <button
                       key={optIndex}
                       type="button"
+                      aria-label={`Question ${qIndex + 1}, correct option ${option}`}
+                      aria-pressed={answers[qIndex] === optIndex}
                       onClick={() => handleSelect(qIndex, optIndex)}
                       className={cn(
                         'w-10 h-10 rounded-full border-2 font-medium text-sm transition-all',
@@ -82,7 +84,7 @@ export function AnswerKeyInput({ sheet, open, onOpenChange, onSave }: AnswerKeyI
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={handleSave}>
+          <Button onClick={handleSave} disabled={filledCount !== sheet.totalQuestions}>
             Save Answer Key
           </Button>
         </DialogFooter>

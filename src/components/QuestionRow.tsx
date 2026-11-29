@@ -60,6 +60,8 @@ export function QuestionRow({
       {onToggleReview && (
         <button
           type="button"
+          aria-label={isMarkedForReview ? `Remove review mark from question ${questionNumber}` : `Mark question ${questionNumber} for review`}
+          aria-pressed={isMarkedForReview}
           onClick={onToggleReview}
           className={cn(
             'p-2 rounded-lg transition-colors',

@@ -3,6 +3,7 @@ import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { syncAll } from '@/lib/cloudSync';
 import { getPendingReferral, clearPendingReferral } from '@/lib/referral';
+import { toast } from 'sonner';
 
 async function attachReferralByCode(userId: string, explicitCode?: string): Promise<{ referrerId: string | null }> {
   const code = (explicitCode || getPendingReferral() || '').toUpperCase();
@@ -42,7 +43,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       setLoading(false);
-      if (session?.user) setTimeout(() => { void syncAll(); }, 0);
+      if (session?.user) setTimeout(() => {
+        void syncAll().catch(() => {
+          toast.error('Some account data could not sync. Data on this device is safe; please try signing in again.');
+        });
+      }, 0);
     });
 
     supabase.auth.getSession().then(({ data: { session } }) => {

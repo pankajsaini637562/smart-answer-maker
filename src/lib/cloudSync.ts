@@ -41,21 +41,27 @@ const resultRow = (r: ExamResult, user_id: string) => ({
 
 export async function pushSheet(s: OMRSheet) {
   const u = await uid(); if (!u || !UUID.test(s.id)) return;
-  await supabase.from('sheets').upsert(sheetRow(s, u));
+  const { error } = await supabase.from('sheets').upsert(sheetRow(s, u));
+  if (error) throw error;
 }
 export async function pushAttempt(a: ExamAttempt) {
   const u = await uid(); if (!u || !UUID.test(a.id) || !UUID.test(a.sheetId)) return;
   const sheet = read(KEYS.sheets).find((s) => s.id === a.sheetId);
-  if (sheet) await supabase.from('sheets').upsert(sheetRow(sheet, u));
-  await supabase.from('attempts').upsert(attemptRow(a, u));
+  if (sheet) {
+    const { error } = await supabase.from('sheets').upsert(sheetRow(sheet, u));
+    if (error) throw error;
+  }
+  const { error } = await supabase.from('attempts').upsert(attemptRow(a, u));
+  if (error) throw error;
 }
 export async function pushResult(r: ExamResult) {
   const u = await uid(); if (!u || !UUID.test(r.attemptId)) return;
   const att = read(KEYS.attempts).find((a) => a.id === r.attemptId);
   if (att) await pushAttempt(att);
   const { error } = await supabase.from('results').upsert(resultRow(r, u));
+  if (error) throw error;
   // The server derives leaderboard XP from the saved result, never browser-supplied XP.
-  if (!error) await supabase.rpc('refresh_gamification');
+  await supabase.rpc('refresh_gamification');
 }
 export async function removeRemote(table: 'sheets' | 'results', id: string) {
   const u = await uid(); if (!u || !UUID.test(id)) return;
@@ -84,7 +90,7 @@ function migrateIds() {
 
 let running: Promise<void> | null = null;
 export function syncAll(): Promise<void> {
-  if (!running) running = doSync().catch((e) => console.warn('Sync failed', e)).finally(() => { running = null; });
+  if (!running) running = doSync().finally(() => { running = null; });
   return running;
 }
 
@@ -105,13 +111,23 @@ async function doSync() {
   const ls: OMRSheet[] = read(KEYS.sheets), la: ExamAttempt[] = read(KEYS.attempts), lr: ExamResult[] = read(KEYS.results);
   const sheetIds = new Set([...remoteS, ...ls.map((s) => s.id)]);
   const newS = ls.filter((s) => !remoteS.has(s.id)).map((s) => sheetRow(s, u));
-  if (newS.length) await supabase.from('sheets').upsert(newS);
+  if (newS.length) {
+    const { error } = await supabase.from('sheets').upsert(newS);
+    if (error) throw error;
+  }
   const newA = la.filter((a) => !remoteA.has(a.id) && sheetIds.has(a.sheetId)).map((a) => attemptRow(a, u));
-  if (newA.length) await supabase.from('attempts').upsert(newA);
+  if (newA.length) {
+    const { error } = await supabase.from('attempts').upsert(newA);
+    if (error) throw error;
+  }
   const attIds = new Set([...remoteA, ...newA.map((a) => a.id)]);
   const newR = lr.filter((r) => !remoteR.has(r.attemptId) && attIds.has(r.attemptId) && sheetIds.has(r.sheetId)).map((r) => resultRow(r, u));
-  if (newR.length) await supabase.from('results').upsert(newR);
-  await supabase.rpc('refresh_gamification');
+  if (newR.length) {
+    const { error } = await supabase.from('results').upsert(newR);
+    if (error) throw error;
+  }
+  const { error: gamificationError } = await supabase.rpc('refresh_gamification');
+  if (gamificationError) throw gamificationError;
 
   // Merge account data into this device
   const localS = new Set(ls.map((s) => s.id)), localA = new Set(la.map((a) => a.id)), localR = new Set(lr.map((r) => r.attemptId));

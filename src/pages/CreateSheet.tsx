@@ -74,7 +74,7 @@ export default function CreateSheet() {
             </Button>
           </Link>
           <div>
-            <h2 className="text-2xl font-bold font-display">Create OMR Sheet</h2>
+            <h1 className="text-2xl font-bold font-display">Create OMR Sheet</h1>
             <p className="text-sm text-muted-foreground">Design your custom exam sheet</p>
           </div>
         </div>
@@ -174,10 +174,11 @@ export default function CreateSheet() {
 
               <div className="flex items-center justify-between p-3 rounded-xl bg-accent/50">
                 <div>
-                  <Label>Negative Marking</Label>
+                  <Label htmlFor="negative-marking">Negative Marking</Label>
                   <p className="text-sm text-muted-foreground">Deduct marks for wrong answers</p>
                 </div>
                 <Switch
+                  id="negative-marking"
                   checked={hasNegativeMarking}
                   onCheckedChange={setHasNegativeMarking}
                 />
@@ -209,10 +210,11 @@ export default function CreateSheet() {
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between p-3 rounded-xl bg-accent/50">
                 <div>
-                  <Label>Enable Timer</Label>
+                  <Label htmlFor="timer-enabled">Enable Timer</Label>
                   <p className="text-sm text-muted-foreground">Add a countdown timer</p>
                 </div>
                 <Switch
+                  id="timer-enabled"
                   checked={hasTimeLimit}
                   onCheckedChange={setHasTimeLimit}
                 />

@@ -370,7 +370,7 @@ function downloadPdf(result: ExamResult, sheet: OMRSheet, a: Analysis) {
     for (let i = 1; i <= total; i++) {
       doc.setPage(i);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(140);
-      doc.text(`Exam Master · Page ${i} of ${total}`, margin, pageH - 20);
+      doc.text(`Smart AI OMR Analysis · Page ${i} of ${total}`, margin, pageH - 20);
       doc.setTextColor(0);
     }
 

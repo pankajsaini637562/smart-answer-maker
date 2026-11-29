@@ -78,12 +78,11 @@ export function deleteAttempt(id: string): void {
 }
 
 // Exam Results
-export function saveResult(result: ExamResult): void {
+export function saveResult(result: ExamResult): Promise<boolean> {
   const results = getResults();
   results.unshift(result); // Add to beginning
   localStorage.setItem(RESULTS_KEY, JSON.stringify(results));
-  void pushResult(result).catch(() => {});
-  
+
   // Also add to scoreboard
   addToScoreboard({
     id: result.attemptId,
@@ -94,6 +93,8 @@ export function saveResult(result: ExamResult): void {
     timeSpent: result.timeSpent,
     completedAt: result.completedAt,
   });
+
+  return pushResult(result).then(() => true).catch(() => false);
 }
 
 export function getResults(): ExamResult[] {

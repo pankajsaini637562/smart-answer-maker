@@ -11,7 +11,7 @@ const features = [
   { icon: Timer, title: 'Timed practice', desc: 'Fill bubbles on your phone against a timer, with time recorded for each question.' },
   { icon: BarChart3, title: 'Subject-wise results', desc: 'Review correct, incorrect, and unanswered questions alongside your score and accuracy for every subject and attempt.' },
   { icon: Brain, title: 'AI result analysis', desc: 'Get an AI-written breakdown of speed versus accuracy and tips for the questions you missed.' },
-  { icon: Trophy, title: 'XP and leaderboard', desc: 'Earn XP for practice, keep a daily streak, and compare progress on the public leaderboard.' },
+  { icon: Trophy, title: 'XP and leaderboard', desc: 'Track XP and streaks in your dashboard, and compare server-marked CBT exam progress on the public leaderboard.' },
   { icon: Users, title: 'Study groups', desc: 'Join study groups to chat and share files with other students (requires a full account).' },
 ];
 

@@ -106,6 +106,13 @@
       "when": 1795575112437,
       "tag": "0014_leaderboard_xp_from_graded_cbt",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795964367768,
+      "tag": "0015_accept_total_question_accuracy",
+      "breakpoints": true
     }
   ]
 }

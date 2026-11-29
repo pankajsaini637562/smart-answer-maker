@@ -65,7 +65,7 @@ export default function LeaderboardPage() {
     <div className="min-h-dvh bg-background">
       <SEO
         title="Public Leaderboard | Smart AI OMR Analysis"
-        description="See the top students ranked by XP earned from OMR practice exams. Updates automatically."
+        description="See the top students ranked by XP earned from server-marked CBT exams. Updates automatically."
       />
       <AppHeader />
       <main className="container py-6 space-y-6 animate-fade-in">
@@ -77,7 +77,7 @@ export default function LeaderboardPage() {
                 <Crown className="w-8 h-8" /> Global Leaderboard
               </h1>
               <p className="text-primary-foreground/85 text-sm max-w-lg">
-                Top students ranked by XP earned from OMR practice. Updates automatically every 20 seconds.
+                Top students ranked by XP earned from server-marked CBT exams. Updates automatically every 20 seconds.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -107,7 +107,7 @@ export default function LeaderboardPage() {
           <Card className="modern-card p-10 text-center space-y-3">
             <Sparkles className="w-10 h-10 text-primary mx-auto" />
             <h2 className="text-xl font-semibold font-display">No rankings yet</h2>
-            <p className="text-muted-foreground text-sm">Complete your first exam to earn XP and appear on the leaderboard!</p>
+            <p className="text-muted-foreground text-sm">Complete a server-marked CBT exam to earn XP and appear on the leaderboard.</p>
           </Card>
         ) : (
           <>

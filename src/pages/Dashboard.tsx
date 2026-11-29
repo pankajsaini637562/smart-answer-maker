@@ -59,9 +59,9 @@ export default function Dashboard() {
                 <Sparkles className="w-3.5 h-3.5" />
                 AI-Powered Smart Learning
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold font-display tracking-tight">
+              <h1 className="text-3xl md:text-4xl font-bold font-display tracking-tight">
                 {profile?.display_name ? `Hey ${profile.display_name} 👋` : 'Master your exams'}
-              </h2>
+              </h1>
               <p className="text-muted-foreground max-w-md">
                 {profile?.class
                   ? <><span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-accent text-accent-foreground text-xs font-semibold mr-1">Class {profile.class}</span> Adaptive learning &amp; AI analytics to boost your scores.</>

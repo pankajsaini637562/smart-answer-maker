@@ -20,6 +20,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import { SEO } from '@/components/SEO';
+import logoAsset from '@/assets/smart-ai-omr-logo.png.asset.json';
 
 const CLASSES = ['6th', '7th', '8th', '9th', '10th', '11th', '12th', 'Dropper', 'College'];
 const COUNTRIES = [
@@ -154,9 +155,7 @@ export default function AuthPage() {
       <SEO title="Sign In | Smart AI OMR Analysis" description="Sign in or create your free Smart AI OMR account to start AI-powered exam practice." />
       <main className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2 animate-fade-in">
-          <div className="w-14 h-14 rounded-xl flex items-center justify-center text-primary-foreground font-bold text-xl mx-auto" style={{ background: 'var(--gradient-primary)' }}>
-            EM
-          </div>
+          <img src={logoAsset.url} alt="Smart AI OMR Analysis" width={112} height={56} className="h-14 w-auto object-contain mx-auto" />
           <h1 className="text-3xl font-bold font-display">
             <span className="gradient-text">Smart AI OMR Analysis</span>
           </h1>
