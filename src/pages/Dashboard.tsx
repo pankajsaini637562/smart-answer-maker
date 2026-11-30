@@ -1,13 +1,12 @@
 import { useSyncVersion } from '@/lib/cloudSync';
 import { Link } from 'react-router-dom';
-import { Plus, FileText, Trophy, Clock, Target, TrendingUp, ArrowRight, Sparkles, Brain, Flame, MessageCircle, Monitor } from 'lucide-react';
+import { Plus, FileText, Trophy, Clock, Target, ArrowRight, Sparkles, Brain, Flame, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { StatCard } from '@/components/StatCard';
 import { AppHeader } from '@/components/AppHeader';
 import { SEO } from '@/components/SEO';
 import { GamificationBar } from '@/components/GamificationBar';
-import { CoursesHeroCard } from '@/components/CoursesHeroCard';
 import { BadgesGrid } from '@/components/BadgesGrid';
 import { getSheets, getScoreboard, getResults } from '@/lib/storage';
 import { refreshStreak, getGamificationState } from '@/lib/gamification';
@@ -88,8 +87,6 @@ export default function Dashboard() {
       </section>
 
       <main className="container py-8 space-y-10">
-        <section className="animate-slide-up"><CoursesHeroCard /></section>
-
         {/* Header Ad */}
 
         {/* Stats */}
@@ -111,7 +108,6 @@ export default function Dashboard() {
           <h2 className="section-title mb-4">Quick Actions</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {[
-              { to: '/cbt', icon: Monitor, title: 'CBT Exams', desc: 'Scheduled online tests', color: 'primary' },
               { to: '/create', icon: Plus, title: 'Create OMR Sheet', desc: 'Design a new exam sheet', color: 'primary' },
               { to: '/sheets', icon: FileText, title: 'My Sheets', desc: 'View saved OMR sheets', color: 'primary' },
               { to: '/history', icon: Trophy, title: 'Results', desc: 'Past exam results', color: 'primary' },

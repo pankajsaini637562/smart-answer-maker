@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Sparkles, GraduationCap, Loader2, Mail, Lock, ArrowLeft, Gift, Check, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { getPendingReferral, buildInviteLink } from '@/lib/referral';
-import { REFERRAL_DISCOUNT_PERCENT, buildCouponCode } from '@/lib/paymentsConfig';
+import { getPendingReferral } from '@/lib/referral';
 
 function safeNext(raw: string | null): string {
   if (!raw) return '/';
@@ -96,8 +95,7 @@ export default function AuthPage() {
     const refCodeToApply = referralStatus === 'valid' ? referralInput.trim().toUpperCase() : undefined;
     const announceReferral = (referrerId: string | null | undefined) => {
       if (referrerId && refCodeToApply) {
-        const coupon = buildCouponCode('welcome', refCodeToApply, REFERRAL_DISCOUNT_PERCENT);
-        toast.success(`🎉 Friend joined! Coupon ${coupon} unlocked — ${REFERRAL_DISCOUNT_PERCENT}% off your first paid course.`, { duration: 6000 });
+        toast.success('You joined through your friend’s invitation!', { duration: 6000 });
       }
     };
 
@@ -162,7 +160,6 @@ export default function AuthPage() {
           <p className="text-muted-foreground text-sm flex items-center justify-center gap-1">
             <Sparkles className="w-3.5 h-3.5" /> AI-Powered Smart Learning
           </p>
-          <a href="/cbt/login" className="text-sm text-primary underline">CBT student? Sign in with roll number</a>
         </div>
 
         <Card className="modern-card animate-slide-up">
@@ -296,9 +293,6 @@ export default function AuthPage() {
                         <div className="rounded-lg bg-success/10 border border-success/30 p-2.5 text-xs space-y-1">
                           <p className="flex items-center gap-1.5 font-semibold text-success ">
                             <Check className="w-3.5 h-3.5" /> Friend joined via {referrerName}!
-                          </p>
-                          <p className="text-success/80 ">
-                            Your <span className="font-mono font-bold">{buildCouponCode('welcome', referralInput, REFERRAL_DISCOUNT_PERCENT)}</span> coupon will apply <b>{REFERRAL_DISCOUNT_PERCENT}% off</b> automatically on your first paid course.
                           </p>
                         </div>
                       )}

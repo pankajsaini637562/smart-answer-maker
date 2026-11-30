@@ -53,8 +53,6 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             <div className="font-semibold mb-2">App</div>
             <ul className="space-y-2 text-muted-foreground">
               <li><Link to="/auth" className="hover:text-foreground">Sign up or sign in</Link></li>
-              <li><Link to="/courses" className="hover:text-foreground">Courses</Link></li>
-              <li><Link to="/materials" className="hover:text-foreground">Study materials</Link></li>
               <li><Link to="/leaderboard" className="hover:text-foreground">Leaderboard</Link></li>
             </ul>
           </nav>

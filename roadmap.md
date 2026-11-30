@@ -10,3 +10,9 @@
 - [x] Apply the approved Blue & White palette across light and dark modes.
 - [x] Use one modern sans font for headings and body.
 - [x] Verify desktop/mobile appearance and existing tests.
+
+## Disable selected features
+- [ ] Remove CBT, courses, study materials and selling pages and links, preserving all stored data.
+- [ ] Remove course-discount promotions while keeping friend invitations available.
+- [ ] Update the sitemap and verify disabled pages and retained OMR workflows.
+- [ ] Additional removals: awaiting the user's answer about “etc.”

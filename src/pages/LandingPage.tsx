@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: 'Is Smart AI OMR Analysis free for students?',
-    a: 'Yes. Creating OMR practice tests, entering responses, and checking results is free. Some optional study materials and courses are paid and are clearly priced before purchase.',
+    a: 'Yes. Creating OMR practice tests, entering responses, and checking results is free.',
   },
   {
     q: 'Does the OMR checker calculate negative marking (+4 and -1) automatically?',

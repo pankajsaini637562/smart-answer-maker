@@ -1,16 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Moon, Sun, BarChart3, FileText, Trophy, Home, User, Crown, BookOpen, Shield, GraduationCap, PenSquare } from 'lucide-react';
+import { Moon, Sun, BarChart3, FileText, Trophy, Home, User, Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/components/ThemeProvider';
 import { cn } from '@/lib/utils';
-import { useIsAdmin } from '@/hooks/useIsAdmin';
-import { useIsInstructor } from '@/hooks/useIsInstructor';
 import logoAsset from '@/assets/smart-ai-omr-logo.png.asset.json';
 
 const navItems = [
   { to: '/', label: 'Home', icon: Home },
-  { to: '/courses', label: 'Courses', icon: GraduationCap },
-  { to: '/materials', label: 'Materials', icon: BookOpen },
   { to: '/sheets', label: 'Sheets', icon: FileText },
   { to: '/history', label: 'History', icon: Trophy },
   { to: '/leaderboard', label: 'Leaderboard', icon: Crown },
@@ -20,11 +16,7 @@ const navItems = [
 export function AppHeader() {
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
-  const { isAdmin } = useIsAdmin();
-  const { isInstructor } = useIsInstructor();
-  let items = navItems;
-  if (isInstructor) items = [...items, { to: '/instructor', label: 'Teach', icon: PenSquare }];
-  if (isAdmin) items = [...items, { to: '/admin', label: 'Admin', icon: Shield }];
+  const items = navItems;
 
   return (
     <header className="border-b bg-card sticky top-0 z-50">

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, User, Save, LogOut, Target, Clock, Trophy, Loader2, GraduationCap, School, Phone, Camera, BookOpen, Gift, Shield } from 'lucide-react';
-import { useIsAdmin } from '@/hooks/useIsAdmin';
+import { ArrowLeft, User, Save, LogOut, Target, Clock, Trophy, Loader2, GraduationCap, School, Camera, Gift } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -27,7 +26,6 @@ const COUNTRIES = [
 
 export default function ProfilePage() {
   const { user, signOut } = useAuth();
-  const { isAdmin } = useIsAdmin();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [displayName, setDisplayName] = useState('');
@@ -206,26 +204,11 @@ export default function ProfilePage() {
         </div>
 
         {/* Quick links */}
-        <div className="grid grid-cols-3 gap-3 animate-slide-up stagger-2">
-          <Link to="/library"><Card className="modern-card hover:border-primary transition-colors"><CardContent className="p-3 text-center">
-            <BookOpen className="w-5 h-5 mx-auto text-primary mb-1" />
-            <p className="text-xs font-medium">My Library</p>
-          </CardContent></Card></Link>
+        <div className="animate-slide-up stagger-2">
           <Link to="/refer"><Card className="modern-card hover:border-primary transition-colors"><CardContent className="p-3 text-center">
             <Gift className="w-5 h-5 mx-auto text-primary mb-1" />
-            <p className="text-xs font-medium">Refer & Earn</p>
+            <p className="text-xs font-medium">Invite friends</p>
           </CardContent></Card></Link>
-          {isAdmin ? (
-            <Link to="/admin"><Card className="modern-card hover:border-primary transition-colors"><CardContent className="p-3 text-center">
-              <Shield className="w-5 h-5 mx-auto text-primary mb-1" />
-              <p className="text-xs font-medium">Admin</p>
-            </CardContent></Card></Link>
-          ) : (
-            <Link to="/materials"><Card className="modern-card hover:border-primary transition-colors"><CardContent className="p-3 text-center">
-              <BookOpen className="w-5 h-5 mx-auto text-primary mb-1" />
-              <p className="text-xs font-medium">Browse</p>
-            </CardContent></Card></Link>
-          )}
         </div>
 
         {/* Edit Profile */}
