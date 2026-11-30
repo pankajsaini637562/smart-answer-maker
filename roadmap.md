@@ -5,3 +5,8 @@
 - [x] Fix result validation and silent account-sync failures for unanswered questions.
 - [x] Fix confirmed accessibility and brand-consistency issues in the core student flow.
 - [x] Run automated and browser verification; report remaining lower-priority gaps honestly.
+
+## Blue & White theme
+- [x] Apply the approved Blue & White palette across light and dark modes.
+- [x] Use one modern sans font for headings and body.
+- [x] Verify desktop/mobile appearance and existing tests.

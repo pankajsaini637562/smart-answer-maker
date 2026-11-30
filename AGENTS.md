@@ -4,3 +4,4 @@
 - Parse question CSVs with Papa Parse and validate again in the transactional import RPC, so malformed imports cannot leave partial papers.
 - Admit cards use immutable versioned snapshots and scoped database reads; regenerated cards revoke earlier references to keep verification authoritative.
 - This project shares one Cloud environment; independent deployment and account linking are documented prerequisites, not implied by client-side adapters.
+- Keep theme colors and font roles centralized in global CSS and Tailwind; load webfonts in the document head so every page inherits the theme without remote CSS imports.
