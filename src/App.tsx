@@ -28,6 +28,8 @@ import { initializeAds, showAppOpenAd } from "./lib/ads";
 import NotFound from "./pages/NotFound";
 import FreeOmrSheetPage from "./pages/seo/FreeOmrSheetPage";
 import HowToCheckPage from "./pages/seo/HowToCheckPage";
+import NegativeMarkingPage from "./pages/seo/NegativeMarkingPage";
+import { AboutPage, ContactPage, PrivacyPage, TermsPage } from "./pages/info/InfoPages";
 import OmrMistakesPage from "./pages/seo/OmrMistakesPage";
 import FeatureUnavailablePage from "./pages/FeatureUnavailablePage";
 import { isDisabledFeaturePath } from "./lib/featureAvailability";
@@ -82,6 +84,11 @@ const AppRoutes = () => {
     <Route path="/free-neet-omr-sheet-pdf" element={<FreeOmrSheetPage />} />
     <Route path="/how-to-check-neet-omr-sheet" element={<HowToCheckPage />} />
     <Route path="/neet-omr-mistakes" element={<OmrMistakesPage />} />
+    <Route path="/neet-negative-marking-calculator" element={<NegativeMarkingPage />} />
+    <Route path="/about" element={<AboutPage />} />
+    <Route path="/contact" element={<ContactPage />} />
+    <Route path="/privacy-policy" element={<PrivacyPage />} />
+    <Route path="/terms" element={<TermsPage />} />
     <Route path="*" element={<NotFound />} />
   </Routes>
   );

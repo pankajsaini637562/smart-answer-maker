@@ -1,0 +1,72 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SEO } from '@/components/SEO';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { PublicLayout, Prose, StartPracticeLink } from '@/components/PublicLayout';
+import { calculateNetScore } from '@/lib/negativeMarking';
+
+function Num({ id, label, value, onChange }: { id: string; label: string; value: number; onChange: (n: number) => void }) {
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={id}>{label}</Label>
+      <Input id={id} type="number" inputMode="decimal" value={Number.isFinite(value) ? value : ''} onChange={(e) => onChange(parseFloat(e.target.value))} />
+    </div>
+  );
+}
+
+export default function NegativeMarkingPage() {
+  const [correct, setCorrect] = useState(140);
+  const [wrong, setWrong] = useState(25);
+  const [plus, setPlus] = useState(4);
+  const [minus, setMinus] = useState(1);
+  const [total, setTotal] = useState(180);
+  const r = calculateNetScore({ correct, wrong, marksPerCorrect: plus, marksPerWrong: minus, totalQuestions: total });
+
+  return (
+    <PublicLayout>
+      <SEO title="NEET & JEE Negative Marking Calculator (+4 / −1)" description="Calculate your NEET or JEE Main score with negative marking. Enter correct and wrong answers to see net marks, lost marks and accuracy, with worked examples." breadcrumbs={[{ name: 'Negative Marking Calculator', path: '/neet-negative-marking-calculator' }]} />
+      <Prose>
+        <h1 className="text-3xl md:text-4xl font-bold">NEET & JEE Negative Marking Calculator</h1>
+        <p className="text-lg text-muted-foreground">Work out your net score in seconds and see exactly how many marks wrong answers are costing you.</p>
+
+        <section aria-labelledby="calc" className="not-prose border rounded-lg bg-card p-5 space-y-4">
+          <h2 id="calc" className="text-xl font-bold">Calculator</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <Num id="total" label="Total questions" value={total} onChange={setTotal} />
+            <Num id="correct" label="Correct answers" value={correct} onChange={setCorrect} />
+            <Num id="wrong" label="Wrong answers" value={wrong} onChange={setWrong} />
+            <Num id="plus" label="Marks per correct" value={plus} onChange={setPlus} />
+            <Num id="minus" label="Marks lost per wrong" value={minus} onChange={setMinus} />
+          </div>
+          {r.error ? (
+            <p role="alert" className="text-destructive text-sm">{r.error}</p>
+          ) : (
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+              {[['Net score', `${r.net} / ${r.maxScore}`], ['Marks lost', r.lost], ['Unattempted', r.unattempted], ['Accuracy', `${r.accuracy}%`]].map(([k, v]) => (
+                <div key={k} className="border rounded-md p-3"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="text-xl font-bold tabular-nums">{v}</dd></div>
+              ))}
+            </dl>
+          )}
+        </section>
+
+        <h2>How negative marking works</h2>
+        <p>Net score = (correct × marks per correct) − (wrong × marks lost per wrong). Unattempted questions score zero. In NEET and JEE Main, a correct answer usually earns +4 and a wrong answer costs −1. Always confirm the scheme in the official information bulletin for your year.</p>
+
+        <h2>Worked example</h2>
+        <p>A NEET student attempts 165 of 180 questions: 140 correct and 25 wrong. Score = 140 × 4 − 25 × 1 = 560 − 25 = <strong>535 out of 720</strong>. Those 25 wrong answers cost 125 marks in total: 100 they could have earned plus 25 deducted.</p>
+
+        <h2>When is guessing worth it?</h2>
+        <p>With +4/−1 and four options, a pure random guess has an expected value of (¼ × 4) − (¾ × 1) = +0.25 marks. If you can confidently eliminate even one option, the expected value rises to about +0.67. Random guessing on many questions, however, adds risk and takes time from questions you can actually solve. Practise both approaches in mock tests and compare your results.</p>
+
+        <h2>Reduce wrong answers in practice</h2>
+        <ul>
+          <li>Review every wrong answer after a test and note whether it was a concept, calculation or marking mistake.</li>
+          <li>Run the <Link to="/neet-omr-mistakes">OMR mistakes checklist</Link> before submitting.</li>
+          <li>Learn the full <Link to="/how-to-check-neet-omr-sheet">OMR checking method</Link> so your practice scores are reliable.</li>
+        </ul>
+        <StartPracticeLink />
+      </Prose>
+    </PublicLayout>
+  );
+}

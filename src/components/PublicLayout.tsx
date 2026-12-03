@@ -7,6 +7,7 @@ export const guideLinks = [
   { to: '/free-neet-omr-sheet-pdf', label: 'Free NEET OMR sheet PDF' },
   { to: '/how-to-check-neet-omr-sheet', label: 'How to check a NEET OMR sheet' },
   { to: '/neet-omr-mistakes', label: 'NEET OMR mistakes checklist' },
+  { to: '/neet-negative-marking-calculator', label: 'Negative marking calculator' },
 ];
 
 export function StartPracticeLink({ children = 'Start OMR Practice', size = 'lg' as const, variant = 'default' as const }: { children?: React.ReactNode; size?: 'sm' | 'lg' | 'default'; variant?: 'default' | 'outline' }) {
@@ -54,6 +55,10 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             <ul className="space-y-2 text-muted-foreground">
               <li><Link to="/auth" className="hover:text-foreground">Sign up or sign in</Link></li>
               <li><Link to="/leaderboard" className="hover:text-foreground">Leaderboard</Link></li>
+              <li><Link to="/about" className="hover:text-foreground">About</Link></li>
+              <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-foreground">Privacy policy</Link></li>
+              <li><Link to="/terms" className="hover:text-foreground">Terms of use</Link></li>
             </ul>
           </nav>
         </div>
