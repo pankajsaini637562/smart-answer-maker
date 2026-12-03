@@ -113,6 +113,20 @@
       "when": 1795964367768,
       "tag": "0015_accept_total_question_accuracy",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796309917165,
+      "tag": "0016_stop_signup_referral_credits",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796309945407,
+      "tag": "0017_remove_welcome_referral_discount",
+      "breakpoints": true
     }
   ]
 }
