@@ -98,6 +98,7 @@ export default function ExamPage() {
   const flushCurrentQuestionTime = useCallback(() => {
     const current = attemptRef.current;
     if (!current) return current;
+    if (current.status !== 'in-progress') return current;
     const now = Date.now();
     const delta = Math.max(0, Math.round((now - questionEnterRef.current) / 1000));
     questionEnterRef.current = now;
@@ -264,6 +265,9 @@ export default function ExamPage() {
       status: 'completed',
     };
 
+    // Mark the attempt finished locally first so timers/unmount flushes
+    // cannot write the stale in-progress copy back while the cloud save runs.
+    attemptRef.current = completedAttempt;
     saveAttempt(completedAttempt);
     const synced = await saveResult(result);
 
