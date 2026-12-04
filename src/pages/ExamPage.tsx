@@ -188,8 +188,10 @@ export default function ExamPage() {
     }
   };
 
+  const submittingRef = useRef(false);
   const handleSubmitWithKey = async (answerKey: number[]) => {
-    if (!attempt || !sheet) return;
+    if (!attempt || !sheet || submittingRef.current) return;
+    submittingRef.current = true;
 
     // Flush any time still counting toward the current question before we score.
     const flushed = flushCurrentQuestionTime() || attempt;

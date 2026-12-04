@@ -44,6 +44,8 @@ export function saveAttempt(attempt: ExamAttempt): void {
   const attempts = getAttempts();
   const existingIndex = attempts.findIndex(a => a.id === attempt.id);
   if (existingIndex >= 0) {
+    // A submitted attempt is final: never let a late autosave reopen it.
+    if (attempts[existingIndex].status === 'completed' && attempt.status !== 'completed') return;
     attempts[existingIndex] = attempt;
   } else {
     attempts.push(attempt);
