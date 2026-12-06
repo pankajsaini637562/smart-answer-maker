@@ -79,6 +79,11 @@ export default function HowToCheckPage() {
         </p>
         <p>No sheet yet? <Link to="/free-neet-omr-sheet-pdf">Download the free 180-question NEET OMR practice sheet</Link>.</p>
         <div className="pt-2"><StartPracticeLink /></div>
+        <h2>People also ask</h2>
+        <h3>How is the NEET score calculated?</h3>
+        <p>Score = correct × 4 − incorrect × 1. Unanswered questions score 0. The maximum is 720 for 180 questions.</p>
+        <h3>Can I check my OMR sheet online for free?</h3>
+        <p>Yes. Create a free OMR test in Smart AI OMR Analysis, enter the answer key and your answers, and the app calculates your score.</p>
       </Prose>
     </PublicLayout>
   );

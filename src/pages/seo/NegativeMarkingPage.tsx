@@ -67,6 +67,11 @@ export default function NegativeMarkingPage() {
           <li>Learn the full <Link to="/how-to-check-neet-omr-sheet">OMR checking method</Link> so your practice scores are reliable.</li>
         </ul>
         <StartPracticeLink />
+        <h2>People also ask</h2>
+        <h3>Is there negative marking in NEET?</h3>
+        <p>Yes. Under the current scheme, each wrong answer loses 1 mark and each correct answer gains 4. Check the official NTA notice for your year.</p>
+        <h3>Do unanswered questions lose marks?</h3>
+        <p>No. A question you leave blank scores 0, so guessing only helps if you can rule out options.</p>
       </Prose>
     </PublicLayout>
   );

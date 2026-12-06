@@ -94,6 +94,11 @@ export default function FreeOmrSheetPage() {
           option number, or leaving a circle half-filled. Practising the full paper workflow lets you find out how long
           transferring answers takes you and where you tend to slip, before it matters.
         </p>
+        <h2>People also ask</h2>
+        <h3>How many questions are on the NEET OMR sheet?</h3>
+        <p>Our practice sheet has 180 questions, matching the current NEET UG paper. Always check your own mock test's instructions.</p>
+        <h3>Which pen should I use on a NEET OMR sheet?</h3>
+        <p>Use a black or blue ball-point pen as instructed, and fill each bubble completely with one dark mark.</p>
       </Prose>
     </PublicLayout>
   );

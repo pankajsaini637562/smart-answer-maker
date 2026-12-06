@@ -12,6 +12,15 @@ export function AboutPage() {
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">About Smart AI OMR Analysis</h1>
         <p className="text-lg text-muted-foreground">Smart AI OMR Analysis is a free practice tool that helps students fill, check and learn from OMR answer sheets before the real exam.</p>
+        <h2>Key facts</h2>
+        <ul>
+          <li><strong>Name:</strong> Smart AI OMR Analysis</li>
+          <li><strong>Made by:</strong> Pankaj Saini (Saini Techlabs), India</li>
+          <li><strong>What it does:</strong> Checks practice OMR sheets and calculates scores with negative marking</li>
+          <li><strong>Exams:</strong> NEET UG, JEE Main and other multiple-choice practice tests</li>
+          <li><strong>Price:</strong> Free for students</li>
+          <li><strong>Contact:</strong> pankajsaini636741@gmail.com</li>
+        </ul>
         <h2>Why we built it</h2>
         <p>In NEET and JEE, a correct answer marked in the wrong circle costs the same as a wrong answer. Most students practise solving questions but rarely practise the OMR sheet itself. This tool lets you take a timed test on a digital OMR sheet, enter the answer key, and see your score with negative marking applied.</p>
         <h2>What you can do</h2>

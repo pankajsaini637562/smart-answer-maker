@@ -90,6 +90,11 @@ export default function OmrMistakesPage() {
           then enter your responses and the answer key in Smart AI OMR Analysis to see your score.
         </p>
         <div className="pt-2"><StartPracticeLink /></div>
+        <h2>People also ask</h2>
+        <h3>What happens if I fill two bubbles for one question?</h3>
+        <p>It is usually treated as a wrong answer and can lose marks under negative marking.</p>
+        <h3>Can I change an answer on the OMR sheet?</h3>
+        <p>No. OMR answers usually can't be changed once marked, so decide before you fill the bubble.</p>
       </Prose>
     </PublicLayout>
   );
