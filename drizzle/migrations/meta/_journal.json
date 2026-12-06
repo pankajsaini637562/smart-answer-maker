@@ -127,6 +127,20 @@
       "when": 1796309945407,
       "tag": "0017_remove_welcome_referral_discount",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796570298046,
+      "tag": "0018_create_app_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796570326748,
+      "tag": "0019_fix_review_author_lookup",
+      "breakpoints": true
     }
   ]
 }

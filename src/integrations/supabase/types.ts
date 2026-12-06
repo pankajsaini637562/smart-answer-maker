@@ -30,6 +30,37 @@ export type Database = {
         }
         Relationships: []
       }
+      app_reviews: {
+        Row: {
+          comment: string
+          created_at: string
+          display_name: string
+          id: string
+          rating: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          rating: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          rating?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       attempts: {
         Row: {
           accuracy: number
