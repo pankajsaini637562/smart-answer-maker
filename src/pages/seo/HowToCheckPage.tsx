@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SEO } from '@/components/SEO';
-import { PublicLayout, Prose, StartPracticeLink } from '@/components/PublicLayout';
+import { PublicLayout, Prose, StartPracticeLink, QuickAnswer } from '@/components/PublicLayout';
 
 export default function HowToCheckPage() {
   return (
@@ -12,6 +12,7 @@ export default function HowToCheckPage() {
       />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">How to Check a NEET OMR Sheet and Calculate Your Practice Score</h1>
+        <QuickAnswer>Match the answer key to your exact paper set, sort every question into correct, incorrect or unanswered, check the counts add up, then apply the scheme: Score = correct × 4 − incorrect × 1. Example: 130 correct and 32 wrong gives 488/720.</QuickAnswer>
         <p className="text-lg text-muted-foreground">
           A practical method for checking your own mock-test OMR sheet, getting an accurate score, and catching the
           errors that make practice scores misleading.

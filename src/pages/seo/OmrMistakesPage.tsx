@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Checkbox } from '@/components/ui/checkbox';
 import { SEO } from '@/components/SEO';
-import { PublicLayout, Prose, StartPracticeLink } from '@/components/PublicLayout';
+import { PublicLayout, Prose, StartPracticeLink, QuickAnswer } from '@/components/PublicLayout';
 
 const checklist = [
   'The question number I am marking matches the question I just solved.',
@@ -28,6 +28,7 @@ export default function OmrMistakesPage() {
       />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">NEET OMR Sheet Mistakes: A Student’s Practice Checklist</h1>
+        <QuickAnswer>The most common NEET OMR mistakes are filling bubbles partly or with stray marks, shifting a row, marking two options, writing the wrong roll number or test booklet code, and leaving bubbling until the last minutes. Use the checklist below during every mock test.</QuickAnswer>
         <p className="text-lg text-muted-foreground">
           Marking mistakes cost marks even when you solved the question correctly. Here are the ones that show up most
           in practice tests, how to avoid them, and a checklist to run before you submit.

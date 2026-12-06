@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { SEO } from '@/components/SEO';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PublicLayout, Prose, StartPracticeLink } from '@/components/PublicLayout';
+import { PublicLayout, Prose, StartPracticeLink, QuickAnswer } from '@/components/PublicLayout';
 import { calculateNetScore } from '@/lib/negativeMarking';
 
 function Num({ id, label, value, onChange }: { id: string; label: string; value: number; onChange: (n: number) => void }) {
@@ -28,6 +28,7 @@ export default function NegativeMarkingPage() {
       <SEO title="NEET & JEE Negative Marking Calculator (+4 / −1)" description="Calculate your NEET or JEE Main score with negative marking. Enter correct and wrong answers to see net marks, lost marks and accuracy, with worked examples." breadcrumbs={[{ name: 'Negative Marking Calculator', path: '/neet-negative-marking-calculator' }]} />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">NEET & JEE Negative Marking Calculator</h1>
+        <QuickAnswer>For NEET and JEE Main, each correct answer gives +4 and each wrong answer −1; unanswered questions give 0. Net score = (correct × 4) − (wrong × 1). Enter your numbers below to calculate it instantly.</QuickAnswer>
         <p className="text-lg text-muted-foreground">Work out your net score in seconds and see exactly how many marks wrong answers are costing you.</p>
 
         <section aria-labelledby="calc" className="not-prose border rounded-lg bg-card p-5 space-y-4">

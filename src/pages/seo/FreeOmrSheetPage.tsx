@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO } from '@/components/SEO';
-import { PublicLayout, Prose, StartPracticeLink } from '@/components/PublicLayout';
+import { PublicLayout, Prose, StartPracticeLink, QuickAnswer } from '@/components/PublicLayout';
 import { downloadNeetOmrSheet } from '@/lib/omrSheetPdf';
 import { trackEvent } from '@/lib/site';
 
@@ -43,6 +43,7 @@ export default function FreeOmrSheetPage() {
       />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">Download a Free NEET OMR Practice Sheet PDF</h1>
+        <QuickAnswer>Download our free 180-question NEET OMR practice sheet as a printable PDF, fill it with a dark ball-point pen while you solve a mock test, then check your answers in Smart AI OMR Analysis to get your score with +4/−1 marking.</QuickAnswer>
         <p className="text-lg text-muted-foreground">
           A printable A4 answer sheet with 180 questions and four options (1–4) per question, laid out in four columns
           so it fits on one page. Use it with any NEET mock test or question paper to practise filling bubbles under time pressure.

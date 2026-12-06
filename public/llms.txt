@@ -1,0 +1,19 @@
+# Smart AI OMR Analysis
+
+> Free online OMR sheet checker for NEET, JEE Main and other competitive exam practice. Students create an OMR test, enter the answer key and their responses, and get an instant score with negative marking (+4 / −1), accuracy and subject-wise insights.
+
+Smart AI OMR Analysis is run by Pankaj Saini (Saini Techlabs), India. It is a practice tool, not an official NTA service.
+
+## Pages
+
+- [Home](https://smartaiomr.us.ci/): What the OMR checker does and frequently asked questions.
+- [Free NEET OMR sheet PDF](https://smartaiomr.us.ci/free-neet-omr-sheet-pdf): Printable 180-question practice OMR sheet.
+- [How to check a NEET OMR sheet](https://smartaiomr.us.ci/how-to-check-neet-omr-sheet): Step-by-step scoring method with a worked example.
+- [NEET & JEE negative marking calculator](https://smartaiomr.us.ci/neet-negative-marking-calculator): Net score calculator for +4 / −1 marking.
+- [NEET OMR mistakes](https://smartaiomr.us.ci/neet-omr-mistakes): Checklist of common bubbling mistakes.
+- [Leaderboard](https://smartaiomr.us.ci/leaderboard): Public student rankings.
+
+## Optional
+
+- [About](https://smartaiomr.us.ci/about): Who runs the site.
+- [Contact](https://smartaiomr.us.ci/contact): How to reach us.

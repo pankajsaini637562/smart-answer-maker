@@ -77,3 +77,16 @@ export function Prose({ children }: { children: React.ReactNode }) {
     </article>
   );
 }
+
+export function QuickAnswer({ children, updated = '6 December 2026' }: { children: React.ReactNode; updated?: string }) {
+  return (
+    <section aria-label="Quick answer" className="not-prose my-6 rounded-lg border border-primary/30 bg-primary/5 p-4">
+      <p className="text-sm font-semibold text-primary">Quick answer</p>
+      <div className="mt-1 text-base text-foreground">{children}</div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <StartPracticeLink size="sm">Check my OMR sheet free</StartPracticeLink>
+        <span className="text-xs text-muted-foreground">Last updated: <time>{updated}</time></span>
+      </div>
+    </section>
+  );
+}
