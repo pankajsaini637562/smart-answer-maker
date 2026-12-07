@@ -62,7 +62,7 @@ export default function LandingPage() {
             Smart AI OMR Analysis: Instant Online OMR Sheet Checker for NEET &amp; JEE
           </h1>
           <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
-            Enter your answer key and responses to check NEET, JEE Main, JEE Advanced, CUET, and coaching mock tests online.
+            Enter your answer key and responses to check NEET, JEE Main, JEE Advanced, CUET, and coaching mock tests online. You enter answers manually or copy them from your paper sheet; photo upload and sheet scanning are not supported yet.
             Get instant scores, automatic negative marking, accuracy insights, and subject-wise performance analysis in one place.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">

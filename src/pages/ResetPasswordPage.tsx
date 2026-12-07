@@ -52,7 +52,7 @@ export default function ResetPasswordPage() {
             <div className="w-12 h-12 rounded-xl flex items-center justify-center text-primary-foreground mx-auto mb-2" style={{ background: 'var(--gradient-primary)' }}>
               <Lock className="w-5 h-5" />
             </div>
-            <CardTitle className="font-display">Set a new password</CardTitle>
+            <h1 className="text-2xl font-semibold leading-none tracking-tight font-display">Set a new password</h1>
             <CardDescription>
               {ready ? 'Choose a new password for your account.' : 'Verifying your reset link…'}
             </CardDescription>

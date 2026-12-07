@@ -155,7 +155,7 @@ export default function AuthPage() {
         <div className="text-center space-y-2 animate-fade-in">
           <img src={logoAsset.url} alt="Smart AI OMR Analysis" width={112} height={56} className="h-14 w-auto object-contain mx-auto" />
           <h1 className="text-3xl font-bold font-display">
-            <span className="gradient-text">Smart AI OMR Analysis</span>
+            <span className="gradient-text">Sign in or create your Smart AI OMR account</span>
           </h1>
           <p className="text-muted-foreground text-sm flex items-center justify-center gap-1">
             <Sparkles className="w-3.5 h-3.5" /> AI-Powered Smart Learning
