@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { PublicReviews } from '@/components/reviews/PublicReviews';
 import { SEO } from '@/components/SEO';
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site';
 import { PublicLayout, StartPracticeLink, guideLinks } from '@/components/PublicLayout';
@@ -136,6 +137,7 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <PublicReviews />
       <section id="faq" className="container py-16 border-t max-w-3xl" aria-labelledby="homepage-faq-heading">
         <h2 id="homepage-faq-heading" className="text-3xl font-bold text-center mb-3">NEET &amp; JEE OMR Checker: Frequently Asked Questions</h2>
         <p className="text-center text-muted-foreground mb-8">Clear answers about online checking, free access, negative marking, photo scanning, and supported exams.</p>

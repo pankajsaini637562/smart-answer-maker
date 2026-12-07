@@ -4,6 +4,7 @@ import { ArrowLeft, Share2, RotateCcw, Home, Printer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ReportCard } from '@/components/ReportCard';
 import { AiExamAnalysis } from '@/components/AiExamAnalysis';
+import { ReviewForm } from '@/components/reviews/ReviewForm';
 import { ShareModal } from '@/components/ShareModal';
 import { XPNotification } from '@/components/XPNotification';
 import { SEO } from '@/components/SEO';
@@ -106,6 +107,7 @@ export default function ResultPage() {
           <ReportCard result={result} sheet={sheet} />
 
           <AiExamAnalysis result={result} sheet={sheet} />
+          <ReviewForm />
 
 
           <div className="flex flex-wrap gap-4 justify-center mt-8 print:hidden">
