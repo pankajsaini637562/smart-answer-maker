@@ -1810,6 +1810,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      cbt_is_eligible_core: {
+        Args: {
+          _e: Omit<
+            Database["public"]["Tables"]["cbt_exams"]["Row"],
+            Database["public"]["Tables"]["cbt_exams"]["ComputedFields"]
+          >
+          _uid: string
+        }
+        Returns: boolean
+      }
       cbt_is_released: {
         Args: {
           _e: Omit<

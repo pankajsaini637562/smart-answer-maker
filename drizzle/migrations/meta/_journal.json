@@ -148,6 +148,13 @@
       "when": 1796657488955,
       "tag": "0020_tighten_reviews_assignments_cbt_images",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796658115116,
+      "tag": "0021_tighten_group_cbt_course_checks",
+      "breakpoints": true
     }
   ]
 }
