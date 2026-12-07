@@ -73,7 +73,10 @@ export function AiExamAnalysis({ result, sheet }: { result: ExamResult; sheet: O
           questions,
         },
       });
-      if (error) throw error;
+      if (error) {
+        const body = await (error as any)?.context?.json?.().catch(() => null);
+        throw new Error(body?.error || error.message);
+      }
       if ((data as any)?.error) throw new Error((data as any).error);
       const a: Analysis = (data as any)?.analysis || {};
       setAnalysis(a);

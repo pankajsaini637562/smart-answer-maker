@@ -34,6 +34,10 @@ serve(async (req) => {
     );
     const { data: userData, error: uErr } = await supabase.auth.getUser(token);
     if (uErr || !userData?.user?.id) return json({ error: "Unauthorized" }, 401);
+    // Paid AI calls require a real account; guest sessions can be created by anyone.
+    if (userData.user.is_anonymous) {
+      return json({ error: "Create a full account to use AI analysis" }, 403);
+    }
 
     const raw = await req.text();
     if (raw.length > MAX_BODY_BYTES) return json({ error: "Payload too large" }, 413);
