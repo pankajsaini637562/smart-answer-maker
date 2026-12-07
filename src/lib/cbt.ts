@@ -98,9 +98,12 @@ export async function cbtImageUrl(path: string | null): Promise<string | null> {
   if (!path) return null;
   if (/^https?:\/\//.test(path)) return path;
   if (urlCache.has(path)) return urlCache.get(path)!;
-  const { data } = await supabase.storage.from('cbt-images').createSignedUrl(path, 3600);
-  if (data?.signedUrl) urlCache.set(path, data.signedUrl);
-  return data?.signedUrl ?? null;
+  // Download through the access rules each time instead of handing out a reusable link.
+  const { data } = await supabase.storage.from('cbt-images').download(path);
+  if (!data) return null;
+  const url = URL.createObjectURL(data);
+  urlCache.set(path, url);
+  return url;
 }
 
 export function toCsv(rows: Record<string, unknown>[]): string {

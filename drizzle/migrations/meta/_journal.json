@@ -141,6 +141,13 @@
       "when": 1796570326748,
       "tag": "0019_fix_review_author_lookup",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796657488955,
+      "tag": "0020_tighten_reviews_assignments_cbt_images",
+      "breakpoints": true
     }
   ]
 }

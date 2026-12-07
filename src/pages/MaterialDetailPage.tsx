@@ -40,8 +40,11 @@ export default function MaterialDetailPage() {
     setDownloading(true);
     const { data, error } = await supabase.functions.invoke('download-material', { body: { material_id: id } });
     setDownloading(false);
-    if (error || !(data as any)?.url) { toast.error('Access denied'); return; }
-    window.open((data as any).url, '_blank');
+    if (error || !(data instanceof Blob)) { toast.error('Access denied'); return; }
+    const url = URL.createObjectURL(data);
+    const a = document.createElement('a');
+    a.href = url; a.download = `${m?.title || 'material'}.pdf`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   };
 
   const downloadReceipt = () => {

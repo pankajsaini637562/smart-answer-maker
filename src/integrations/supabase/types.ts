@@ -1890,6 +1890,16 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      get_public_reviews: {
+        Args: { _limit?: number }
+        Returns: {
+          comment: string
+          created_at: string
+          display_name: string
+          id: string
+          rating: number
+        }[]
+      }
       group_member_count: { Args: { _group_id: string }; Returns: number }
       has_role: {
         Args: {

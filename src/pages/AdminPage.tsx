@@ -111,8 +111,12 @@ export default function AdminPage() {
     loadPurchases();
   };
   const viewProof = async (path: string) => {
-    const { data } = await supabase.storage.from('payment-proofs').createSignedUrl(path, 300);
-    if (data?.signedUrl) window.open(data.signedUrl, '_blank');
+    const win = window.open('', '_blank');
+    const { data, error } = await supabase.storage.from('payment-proofs').download(path);
+    if (error || !data) { win?.close(); toast.error('Could not open payment proof'); return; }
+    const url = URL.createObjectURL(data);
+    if (win) win.location.href = url; else window.open(url, '_blank');
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   };
   const removeMaterial = async (id: string) => {
     if (!confirm('Delete this material?')) return;

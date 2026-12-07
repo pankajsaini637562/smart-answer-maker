@@ -75,11 +75,11 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { data: signed, error: sErr } = await admin.storage
+    const { data: file, error: sErr } = await admin.storage
       .from('study-materials')
-      .createSignedUrl(material.file_path, 60 * 5);
-    if (sErr || !signed) {
-      return new Response(JSON.stringify({ error: sErr?.message || 'Sign failed' }), {
+      .download(material.file_path);
+    if (sErr || !file) {
+      return new Response(JSON.stringify({ error: 'Download failed' }), {
         status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
@@ -96,11 +96,12 @@ Deno.serve(async (req) => {
       }
     }
 
-    return new Response(JSON.stringify({ url: signed.signedUrl }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    // Stream the file directly so no reusable link outlives the access check.
+    return new Response(file, {
+      headers: { ...corsHeaders, 'Content-Type': file.type || 'application/pdf', 'Cache-Control': 'no-store' },
     });
-  } catch (e) {
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
+  } catch (_e) {
+    return new Response(JSON.stringify({ error: 'Server error' }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
