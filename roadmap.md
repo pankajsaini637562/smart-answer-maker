@@ -16,3 +16,8 @@
 - [x] Remove course-discount promotions while keeping friend invitations available.
 - [x] No further features removed — the user confirmed "etc." meant nothing else.
 - [x] Verify disabled pages and retained OMR workflows in the browser; sitemap already lists only public OMR pages.
+
+## AdSense low-value-content review
+- [ ] Audit the live public pages against the rejection and Google’s quality guidance.
+- [ ] Strengthen verified useful content, site maintenance information and public trust signals without filler or unsupported claims.
+- [ ] Test affected pages and explain what still requires genuine audience growth and a new AdSense review.
