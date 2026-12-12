@@ -3,7 +3,7 @@ import { SEO } from '@/components/SEO';
 import { PublicLayout, Prose, StartPracticeLink } from '@/components/PublicLayout';
 
 export const CONTACT_EMAIL = 'pankajsaini636741@gmail.com';
-const UPDATED = '3 December 2026';
+const UPDATED = '12 December 2026';
 
 export function AboutPage() {
   return (
@@ -11,6 +11,7 @@ export function AboutPage() {
       <SEO title="About Smart AI OMR Analysis" description="Who builds Smart AI OMR Analysis, why it exists, and how the free OMR checker helps NEET and JEE students practise exam-day marking." breadcrumbs={[{ name: 'About', path: '/about' }]} />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">About Smart AI OMR Analysis</h1>
+        <p className="text-sm text-muted-foreground">Last updated: <time dateTime="2026-12-12">{UPDATED}</time></p>
         <p className="text-lg text-muted-foreground">Smart AI OMR Analysis is a free practice tool that helps students fill, check and learn from OMR answer sheets before the real exam.</p>
         <h2>Key facts</h2>
         <ul>
@@ -34,6 +35,10 @@ export function AboutPage() {
         <p>The site is created and maintained by Pankaj Saini (Saini Techlabs) in India. It is an independent practice tool and is not affiliated with the National Testing Agency (NTA) or any exam body. Always follow the official instructions published for your exam.</p>
         <h2>How we keep it accurate</h2>
         <p>Scores are calculated from the answer key and marking scheme you enter. Our guides are reviewed when exam patterns change; if you spot a mistake, please <Link to="/contact">contact us</Link>.</p>
+        <h2>Editorial review and corrections</h2>
+        <p>Pankaj Saini writes and maintains the public OMR guides for this site. Worked examples are illustrative teaching examples, not reports of real student performance. Guides distinguish current app capabilities from features that are not available, including photo-based sheet scanning.</p>
+        <p>Exam-pattern statements are checked against official exam instructions when the guides are reviewed. Because exam authorities can revise their rules, the official information bulletin for your year always takes priority. AI-generated study feedback can also make mistakes and should be checked against the question, answer explanation or a teacher.</p>
+        <p>Correction requests should include the page address and the statement that needs review. We check the claim, update the page where needed and revise its visible review date. Use the <Link to="/contact">contact page</Link> to send a correction.</p>
         <StartPracticeLink />
       </Prose>
     </PublicLayout>
@@ -46,10 +51,11 @@ export function ContactPage() {
       <SEO title="Contact Smart AI OMR Analysis" description="Get help with the Smart AI OMR checker, report a problem, or send feedback to the team." breadcrumbs={[{ name: 'Contact', path: '/contact' }]} />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">Contact us</h1>
+        <p className="text-sm text-muted-foreground">Last updated: <time dateTime="2026-12-12">{UPDATED}</time></p>
         <p className="text-lg text-muted-foreground">Questions, bug reports, corrections to our guides, or account deletion requests — we read every message.</p>
         <h2>Email</h2>
         <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-        <p>We usually reply within 2 working days. Please include the email or phone you signed in with if your message is about your account.</p>
+        <p>For account-specific help, include the email or phone you signed in with and a description of what happened. Never send your password or one-time sign-in code. For a content correction, include the public page address and the statement you believe is wrong.</p>
         <h2>Helpful links</h2>
         <ul>
           <li><Link to="/how-to-check-neet-omr-sheet">How to check a NEET OMR sheet</Link></li>

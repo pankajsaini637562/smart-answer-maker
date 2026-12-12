@@ -128,9 +128,12 @@ export default function LandingPage() {
         <div className="grid md:grid-cols-3 gap-5">
           {guideLinks.map((g) => (
             <article key={g.to}>
-              <Link to={g.to} className="block p-6 rounded-lg border bg-card hover:border-primary transition-colors">
-                <span className="font-semibold">{g.label}</span>
-                <ArrowRight className="w-4 h-4 inline ml-2 text-primary" aria-hidden="true" />
+              <Link to={g.to} className="block h-full p-6 rounded-lg border bg-card hover:border-primary transition-colors">
+                <h3 className="font-semibold text-lg mb-2">
+                  {g.label}
+                  <ArrowRight className="w-4 h-4 inline ml-2 text-primary" aria-hidden="true" />
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{g.description}</p>
               </Link>
             </article>
           ))}

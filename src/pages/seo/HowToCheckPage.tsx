@@ -12,7 +12,7 @@ export default function HowToCheckPage() {
       />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">How to Check a NEET OMR Sheet and Calculate Your Practice Score</h1>
-        <QuickAnswer>Match the answer key to your exact paper set, sort every question into correct, incorrect or unanswered, check the counts add up, then apply the scheme: Score = correct × 4 − incorrect × 1. Example: 130 correct and 32 wrong gives 488/720.</QuickAnswer>
+        <QuickAnswer updated="12 December 2026">Match the answer key to your exact paper set, sort every question into correct, incorrect or unanswered, check the counts add up, then apply the scheme: Score = correct × 4 − incorrect × 1. Example: 130 correct and 32 wrong gives 488/720.</QuickAnswer>
         <p className="text-lg text-muted-foreground">
           A practical method for checking your own mock-test OMR sheet, getting an accurate score, and catching the
           errors that make practice scores misleading.
@@ -70,6 +70,31 @@ export default function HowToCheckPage() {
           <li>Ignoring questions that the test organiser later dropped or changed in a revised key.</li>
         </ul>
         <p>For marking-time mistakes, use the <Link to="/neet-omr-mistakes">NEET OMR mistakes checklist</Link>.</p>
+
+        <h2>6. Complete a mock-test review worksheet</h2>
+        <p>A score tells you what happened, but a short review record helps you decide what to change next. Copy this worksheet into a notebook after each mock test. Keep the question count and marking scheme visible so later comparisons use the same basis.</p>
+        <div className="overflow-x-auto not-prose">
+          <table className="w-full min-w-[32rem] border-collapse text-sm">
+            <caption className="text-left text-muted-foreground mb-2">Post-test review worksheet</caption>
+            <tbody>
+              {[
+                ['Paper details', 'Test name, date, test number and paper/set code'],
+                ['Question check', 'Correct + wrong + blank = total questions'],
+                ['Score', 'Correct × 4 − wrong × 1 (or your test’s stated scheme)'],
+                ['Time use', 'Total time, unfinished questions and time spent checking'],
+                ['Error review', 'Concept, calculation, misread question, OMR marking or uncertain guess'],
+                ['Next action', 'One specific topic to revise and one marking habit to practise'],
+              ].map(([field, record]) => (
+                <tr key={field} className="border-b first:border-t">
+                  <th scope="row" className="w-36 text-left font-medium p-3 align-top bg-card">{field}</th>
+                  <td className="p-3">{record}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3>How to compare the next attempt</h3>
+        <p>Compare tests with the same number of questions and the same marking scheme. Look at correct, wrong and blank counts separately rather than only at net marks. For example, fewer wrong answers at the same attempt count shows improved accuracy; more attempts with many extra wrong answers may not improve the score. Write down whether each repeated mistake came from subject knowledge or from the checking and marking process.</p>
 
         <h2>Doing it with Smart AI OMR Analysis</h2>
         <p>

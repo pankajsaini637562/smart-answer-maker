@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
+import { vi } from 'vitest';
 import LandingPage from './LandingPage';
+
+vi.mock('@/components/reviews/PublicReviews', () => ({ PublicReviews: () => null }));
 
 const featureHeadings = [
   'How to Check Your NEET & JEE OMR Sheet Online in Seconds',

@@ -4,10 +4,26 @@ import { trackEvent } from '@/lib/site';
 import logoAsset from '@/assets/smart-ai-omr-logo.png.asset.json';
 
 export const guideLinks = [
-  { to: '/free-neet-omr-sheet-pdf', label: 'Free NEET OMR sheet PDF' },
-  { to: '/how-to-check-neet-omr-sheet', label: 'How to check a NEET OMR sheet' },
-  { to: '/neet-omr-mistakes', label: 'NEET OMR mistakes checklist' },
-  { to: '/neet-negative-marking-calculator', label: 'Negative marking calculator' },
+  {
+    to: '/free-neet-omr-sheet-pdf',
+    label: 'Free NEET OMR sheet PDF',
+    description: 'Print a 180-question practice sheet and learn how to use it under timed mock-test conditions.',
+  },
+  {
+    to: '/how-to-check-neet-omr-sheet',
+    label: 'How to check a NEET OMR sheet',
+    description: 'Follow a complete checking method with a worked score example and a post-test review worksheet.',
+  },
+  {
+    to: '/neet-omr-mistakes',
+    label: 'NEET OMR mistakes checklist',
+    description: 'Catch shifted rows, double marking and answer-key errors with an interactive pre-submission checklist.',
+  },
+  {
+    to: '/neet-negative-marking-calculator',
+    label: 'Negative marking calculator',
+    description: 'Calculate net marks and accuracy, then learn from detailed +4/−1 examples and attempt comparisons.',
+  },
 ];
 
 export function StartPracticeLink({ children = 'Start OMR Practice', size = 'lg' as const, variant = 'default' as const }: { children?: React.ReactNode; size?: 'sm' | 'lg' | 'default'; variant?: 'default' | 'outline' }) {
@@ -72,7 +88,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
 export function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <article className="container max-w-3xl py-12 md:py-16 space-y-5 leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:pt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:pt-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-1.5 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2">
+    <article className="container max-w-3xl py-12 md:py-16 space-y-5 leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:pt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:pt-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-1.5 [&_a:not([data-slot='button'])]:text-primary [&_a:not([data-slot='button'])]:underline [&_a:not([data-slot='button'])]:underline-offset-2">
       {children}
     </article>
   );

@@ -28,7 +28,7 @@ export default function NegativeMarkingPage() {
       <SEO title="NEET & JEE Negative Marking Calculator (+4 / −1)" description="Calculate your NEET or JEE Main score with negative marking. Enter correct and wrong answers to see net marks, lost marks and accuracy, with worked examples." breadcrumbs={[{ name: 'Negative Marking Calculator', path: '/neet-negative-marking-calculator' }]} />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">NEET & JEE Negative Marking Calculator</h1>
-        <QuickAnswer>For NEET and JEE Main, each correct answer gives +4 and each wrong answer −1; unanswered questions give 0. Net score = (correct × 4) − (wrong × 1). Enter your numbers below to calculate it instantly.</QuickAnswer>
+        <QuickAnswer updated="12 December 2026">For NEET and JEE Main, each correct answer gives +4 and each wrong answer −1; unanswered questions give 0. Net score = (correct × 4) − (wrong × 1). Enter your numbers below to calculate it instantly.</QuickAnswer>
         <p className="text-lg text-muted-foreground">Work out your net score in seconds and see exactly how many marks wrong answers are costing you.</p>
 
         <section aria-labelledby="calc" className="not-prose border rounded-lg bg-card p-5 space-y-4">
@@ -56,6 +56,45 @@ export default function NegativeMarkingPage() {
 
         <h2>Worked example</h2>
         <p>A NEET student attempts 165 of 180 questions: 140 correct and 25 wrong. Score = 140 × 4 − 25 × 1 = 560 − 25 = <strong>535 out of 720</strong>. Those 25 wrong answers cost 125 marks in total: 100 they could have earned plus 25 deducted.</p>
+
+        <h2>Compare two mock-test attempts</h2>
+        <p>These illustrative attempts have the same 180 questions and 150 attempts. This makes it easier to see the effect of changing five wrong answers into correct answers.</p>
+        <div className="overflow-x-auto not-prose">
+          <table className="w-full min-w-[34rem] border-collapse text-sm">
+            <caption className="text-left text-muted-foreground mb-2">Example comparison under the +4/−1 marking scheme</caption>
+            <thead>
+              <tr className="border-y bg-card">
+                <th scope="col" className="text-left p-3">Measure</th>
+                <th scope="col" className="text-right p-3">Attempt A</th>
+                <th scope="col" className="text-right p-3">Attempt B</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Correct', '120', '125'],
+                ['Wrong', '30', '25'],
+                ['Blank', '30', '30'],
+                ['Accuracy (correct ÷ attempted)', '80%', '83.3%'],
+                ['Net score', '450 / 720', '475 / 720'],
+              ].map(([label, a, b]) => (
+                <tr key={label} className="border-b">
+                  <th scope="row" className="text-left font-medium p-3">{label}</th>
+                  <td className="text-right p-3 tabular-nums">{a}</td>
+                  <td className="text-right p-3 tabular-nums">{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Attempt B gains <strong>25 marks</strong>. Each answer that moves from wrong to correct adds the 4 marks earned and removes the 1-mark deduction: a five-mark improvement. Attempting more questions is not the reason for this gain because both attempts have 150 answered questions.</p>
+
+        <h2>Understand the calculator results</h2>
+        <h3>Accuracy is not the same as score percentage</h3>
+        <p>On this calculator, <strong>accuracy = correct ÷ (correct + wrong) × 100</strong>. Blank questions are not attempts, so they do not appear in that denominator. Score percentage instead compares your net marks with the maximum marks. A student can have high accuracy but a low score if they leave many questions blank.</p>
+        <h3>What “marks lost” includes</h3>
+        <p>The calculator’s marks-lost figure combines the positive marks missed by answering wrongly and the negative-mark deduction. Under +4/−1, each wrong answer has a five-mark opportunity cost compared with answering it correctly. The direct deduction shown in the score formula is still only one mark.</p>
+        <h3>Can a net score be below zero?</h3>
+        <p>Yes. For example, 0 correct, 10 wrong and 170 blank gives 0 × 4 − 10 × 1 = <strong>−10 out of 720</strong>. A blank question has no direct deduction, but it also earns no positive marks.</p>
 
         <h2>When is guessing worth it?</h2>
         <p>With +4/−1 and four options, a pure random guess has an expected value of (¼ × 4) − (¾ × 1) = +0.25 marks. If you can confidently eliminate even one option, the expected value rises to about +0.67. Random guessing on many questions, however, adds risk and takes time from questions you can actually solve. Practise both approaches in mock tests and compare your results.</p>
