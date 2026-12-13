@@ -64,8 +64,9 @@ export default function LeaderboardPage() {
   return (
     <div className="min-h-dvh bg-background">
       <SEO
-        title="Public Leaderboard | Smart AI OMR Analysis"
-        description="See the top students ranked by XP earned from server-marked CBT exams. Updates automatically."
+        title="Previous Exam Leaderboard | Smart AI OMR Analysis"
+        description="Historical rankings from previously completed server-marked exams. CBT exams are not currently available."
+        noindex
       />
       <AppHeader />
       <main className="container py-6 space-y-6 animate-fade-in">
@@ -76,8 +77,8 @@ export default function LeaderboardPage() {
               <h1 className="text-3xl md:text-4xl font-bold font-display flex items-center gap-2">
                 <Crown className="w-8 h-8" /> Global Leaderboard
               </h1>
-              <p className="text-primary-foreground/85 text-sm max-w-lg">
-                Top students ranked by XP earned from server-marked CBT exams. Updates automatically every 20 seconds.
+              <p className="text-primary-foreground/85 text-sm max-w-2xl">
+                Historical rankings from server-marked exams completed before CBT was withdrawn. CBT is not currently available. Personal OMR practice XP is separate and does not change these rankings.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -107,7 +108,7 @@ export default function LeaderboardPage() {
           <Card className="modern-card p-10 text-center space-y-3">
             <Sparkles className="w-10 h-10 text-primary mx-auto" />
             <h2 className="text-xl font-semibold font-display">No rankings yet</h2>
-            <p className="text-muted-foreground text-sm">Complete a server-marked CBT exam to earn XP and appear on the leaderboard.</p>
+            <p className="text-muted-foreground text-sm">There are no previous exam rankings to show. You can still practise OMR tests; personal XP appears in your own dashboard.</p>
           </Card>
         ) : (
           <>

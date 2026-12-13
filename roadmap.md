@@ -21,3 +21,9 @@
 - [x] Audit the live public pages against the rejection and Google’s quality guidance.
 - [x] Strengthen verified useful content, site maintenance information and public trust signals without filler or unsupported claims.
 - [x] Test affected pages and explain what still requires genuine audience growth and a new AdSense review.
+- [ ] Remove scanning claims from written and visual search/social previews.
+- [ ] Correct CBT leaderboard messaging and clarify personal practice XP.
+- [ ] Add official exam sources and precise NEET/JEE marking wording.
+- [ ] Expand Contact, Privacy and Terms with accurate operational details.
+- [ ] Add review abuse controls and a public reporting path.
+- [ ] Test affected pages, replace the share image, and verify the build.

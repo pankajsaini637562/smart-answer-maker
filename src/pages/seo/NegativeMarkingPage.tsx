@@ -25,10 +25,10 @@ export default function NegativeMarkingPage() {
 
   return (
     <PublicLayout>
-      <SEO title="NEET & JEE Negative Marking Calculator (+4 / −1)" description="Calculate your NEET or JEE Main score with negative marking. Enter correct and wrong answers to see net marks, lost marks and accuracy, with worked examples." breadcrumbs={[{ name: 'Negative Marking Calculator', path: '/neet-negative-marking-calculator' }]} />
+      <SEO title="NEET & JEE Negative Marking Calculator (+4 / −1)" description="Calculate raw marks for NEET or JEE Main practice with negative marking. See net marks, lost marks and accuracy, worked examples and official 2026 sources." breadcrumbs={[{ name: 'Negative Marking Calculator', path: '/neet-negative-marking-calculator' }]} />
       <Prose>
         <h1 className="text-3xl md:text-4xl font-bold">NEET & JEE Negative Marking Calculator</h1>
-        <QuickAnswer updated="12 December 2026">For NEET and JEE Main, each correct answer gives +4 and each wrong answer −1; unanswered questions give 0. Net score = (correct × 4) − (wrong × 1). Enter your numbers below to calculate it instantly.</QuickAnswer>
+        <QuickAnswer updated="13 December 2026">NEET UG 2026 uses +4 for a correct answer, −1 for an incorrect answer and 0 for an unanswered question. JEE Main 2026 Paper 1 uses the same scheme for both MCQs and numerical-value questions. Enter your numbers below to calculate raw practice marks.</QuickAnswer>
         <p className="text-lg text-muted-foreground">Work out your net score in seconds and see exactly how many marks wrong answers are costing you.</p>
 
         <section aria-labelledby="calc" className="not-prose border rounded-lg bg-card p-5 space-y-4">
@@ -52,7 +52,8 @@ export default function NegativeMarkingPage() {
         </section>
 
         <h2>How negative marking works</h2>
-        <p>Net score = (correct × marks per correct) − (wrong × marks lost per wrong). Unattempted questions score zero. In NEET and JEE Main, a correct answer usually earns +4 and a wrong answer costs −1. Always confirm the scheme in the official information bulletin for your year.</p>
+        <p>Net score = (correct × marks per correct) − (wrong × marks lost per wrong). Unattempted questions score zero under the 2026 schemes described above. JEE Main is a computer-based examination, not an OMR-sheet examination; this calculator is for raw marks in practice and does not calculate NTA scores, percentiles, ranks or official results.</p>
+        <p>Official exam rules can include special treatment for dropped questions or questions with multiple correct options. This simple calculator does not apply those exceptions, so always use the current bulletin and official answer-key notice for an actual examination result.</p>
 
         <h2>Worked example</h2>
         <p>A NEET student attempts 165 of 180 questions: 140 correct and 25 wrong. Score = 140 × 4 − 25 × 1 = 560 − 25 = <strong>535 out of 720</strong>. Those 25 wrong answers cost 125 marks in total: 100 they could have earned plus 25 deducted.</p>
@@ -105,12 +106,17 @@ export default function NegativeMarkingPage() {
           <li>Run the <Link to="/neet-omr-mistakes">OMR mistakes checklist</Link> before submitting.</li>
           <li>Learn the full <Link to="/how-to-check-neet-omr-sheet">OMR checking method</Link> so your practice scores are reliable.</li>
         </ul>
+        <h2>Official exam sources</h2>
+        <ul>
+          <li><a href="https://neet.nta.nic.in/document/information-bulletin-english/" target="_blank" rel="noopener noreferrer">NTA NEET UG 2026 information bulletin</a> — 180 compulsory questions, 720 marks, and +4/−1/0 marking.</li>
+          <li><a href="https://jeemain.nta.nic.in/document/ib-2026/" target="_blank" rel="noopener noreferrer">NTA JEE Main 2026 information bulletin</a> — computer-based Paper 1 and +4/−1/0 marking for MCQs and numerical-value questions.</li>
+        </ul>
         <StartPracticeLink />
         <h2>People also ask</h2>
         <h3>Is there negative marking in NEET?</h3>
-        <p>Yes. Under the current scheme, each wrong answer loses 1 mark and each correct answer gains 4. Check the official NTA notice for your year.</p>
+        <p>Yes. In the 2026 bulletin, each wrong answer loses 1 mark and each correct answer gains 4. Check the bulletin and notices for your examination year.</p>
         <h3>Do unanswered questions lose marks?</h3>
-        <p>No. A question you leave blank scores 0, so guessing only helps if you can rule out options.</p>
+        <p>No. An unanswered question scores 0 under both 2026 schemes described above. Whether to attempt a question is a separate risk decision.</p>
       </Prose>
     </PublicLayout>
   );

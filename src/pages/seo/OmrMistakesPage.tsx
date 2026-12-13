@@ -33,6 +33,7 @@ export default function OmrMistakesPage() {
           Marking mistakes cost marks even when you solved the question correctly. Here are the ones that show up most
           in practice tests, how to avoid them, and a checklist to run before you submit.
         </p>
+        <p className="text-sm text-muted-foreground">This is an independent practice checklist, not an official NTA instruction sheet. For the current examination pattern and marking rules, read the <a href="https://neet.nta.nic.in/document/information-bulletin-english/" target="_blank" rel="noopener noreferrer">official NEET information bulletin</a>.</p>
 
         <h2>Matching question numbers</h2>
         <p>

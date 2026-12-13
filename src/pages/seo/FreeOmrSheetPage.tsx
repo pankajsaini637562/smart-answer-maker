@@ -54,7 +54,7 @@ export default function FreeOmrSheetPage() {
         </div>
         <p className="text-sm text-muted-foreground border-l-4 border-primary pl-3">
           This sheet is created independently by Smart AI OMR Analysis for practice. It is not an official NTA document and its
-          layout differs from the real NEET answer sheet. Always read the official instructions for your exam.
+          layout differs from the real NEET answer sheet. Always read the <a href="https://neet.nta.nic.in/document/information-bulletin-english/" target="_blank" rel="noopener noreferrer">official NEET information bulletin</a> and current notices for your exam.
         </p>
 
         <h2>Preview</h2>
@@ -96,7 +96,7 @@ export default function FreeOmrSheetPage() {
         </p>
         <h2>People also ask</h2>
         <h3>How many questions are on the NEET OMR sheet?</h3>
-        <p>Our practice sheet has 180 questions, matching the current NEET UG paper. Always check your own mock test's instructions.</p>
+        <p>Our practice sheet has 180 questions, matching the 2026 NEET UG pattern in the official bulletin linked above. Always check your own mock test's instructions and the bulletin for your examination year.</p>
         <h3>Which pen should I use on a NEET OMR sheet?</h3>
         <p>Use a black or blue ball-point pen as instructed, and fill each bubble completely with one dark mark.</p>
       </Prose>

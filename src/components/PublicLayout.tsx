@@ -70,7 +70,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             <div className="font-semibold mb-2">App</div>
             <ul className="space-y-2 text-muted-foreground">
               <li><Link to="/auth" className="hover:text-foreground">Sign up or sign in</Link></li>
-              <li><Link to="/leaderboard" className="hover:text-foreground">Leaderboard</Link></li>
+              <li><Link to="/leaderboard" className="hover:text-foreground">Previous exam leaderboard</Link></li>
               <li><Link to="/about" className="hover:text-foreground">About</Link></li>
               <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
               <li><Link to="/privacy-policy" className="hover:text-foreground">Privacy policy</Link></li>
@@ -94,7 +94,7 @@ export function Prose({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function QuickAnswer({ children, updated = '6 December 2026' }: { children: React.ReactNode; updated?: string }) {
+export function QuickAnswer({ children, updated = '13 December 2026' }: { children: React.ReactNode; updated?: string }) {
   return (
     <section aria-label="Quick answer" className="not-prose my-6 rounded-lg border border-primary/30 bg-primary/5 p-4">
       <p className="text-sm font-semibold text-primary">Quick answer</p>
