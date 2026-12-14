@@ -56,21 +56,43 @@ export default function LandingPage() {
     <PublicLayout>
       <SEO title={HOME_TITLE} description={HOME_DESCRIPTION} />
 
-      <section className="border-b">
-        <div className="container py-16 md:py-24 text-center max-w-4xl">
+      <div className="landing-content">
+      <section className="landing-hero border-b">
+        <div className="container relative py-16 md:py-24 grid lg:grid-cols-[1.4fr_0.8fr] gap-14 items-center">
+          <div className="text-center lg:text-left">
           <p className="text-sm font-medium text-primary mb-4">Analyze. Evaluate. Improve.</p>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+          <h1 className="text-4xl md:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.12] mb-6">
             Smart AI OMR Analysis: Instant Online OMR Sheet Checker for NEET &amp; JEE
           </h1>
           <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
             Enter your answer key and responses to check NEET, JEE Main, JEE Advanced, CUET, and coaching mock tests online. You enter answers manually or copy them from your paper sheet; photo upload and sheet scanning are not supported yet.
             Get instant scores, automatic negative marking, accuracy insights, and subject-wise performance analysis in one place.
           </p>
-          <div className="flex flex-wrap gap-3 justify-center">
+          <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
             <StartPracticeLink>Check My OMR Responses <ArrowRight className="w-4 h-4 ml-1" aria-hidden="true" /></StartPracticeLink>
             <Button asChild size="lg" variant="outline">
               <Link to="/free-neet-omr-sheet-pdf"><FileDown className="w-4 h-4 mr-1" aria-hidden="true" /> Download Free NEET OMR Practice Sheet</Link>
             </Button>
+          </div>
+          </div>
+          <div className="hero-illustration" aria-hidden="true">
+            <div className="illustration-sheet">
+              <div className="flex items-center justify-between border-b pb-5 mb-5">
+                <ClipboardList className="h-8 w-8 text-primary" />
+                <div className="space-y-2 w-24"><div className="h-2 rounded-full bg-primary/25" /><div className="h-2 w-16 rounded-full bg-primary/10" /></div>
+              </div>
+              <div className="space-y-5">
+                {Array.from({ length: 6 }, (_, row) => (
+                  <div key={row} className="flex items-center justify-between gap-3">
+                    <div className="h-2 w-6 rounded-full bg-muted-foreground/20" />
+                    {Array.from({ length: 4 }, (_, col) => <div key={col} className={`illustration-bubble ${col === row % 4 ? 'selected' : ''}`} />)}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 h-2 w-2/3 rounded-full bg-primary/10" />
+            </div>
+            <div className="illustration-chip -right-4 top-8"><BarChart3 className="h-6 w-6" /></div>
+            <div className="illustration-chip -left-4 bottom-8" style={{ animationDelay: '-3s' }}><Timer className="h-6 w-6" /></div>
           </div>
         </div>
       </section>
@@ -159,6 +181,7 @@ export default function LandingPage() {
         <p className="text-muted-foreground mb-6">Create a free account, enter your first answer key, and check your practice responses.</p>
         <StartPracticeLink>Start OMR Practice</StartPracticeLink>
       </section>
+      </div>
     </PublicLayout>
   );
 }

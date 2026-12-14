@@ -19,7 +19,7 @@ export function AppHeader() {
   const items = navItems;
 
   return (
-    <header className="border-b bg-card sticky top-0 z-50">
+    <header className="premium-header border-b sticky top-0 z-50">
       <div className="container py-3">
         <div className="flex items-center justify-between gap-3">
           <Link to="/" className="flex items-center shrink-0" aria-label="Smart AI OMR home">
@@ -36,7 +36,7 @@ export function AppHeader() {
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors',
-                    isActive ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                    isActive ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
                   )}
                 >
                   <item.icon className="w-4 h-4" aria-hidden="true" />

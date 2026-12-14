@@ -23,6 +23,9 @@ export default {
         mono: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        navy: "hsl(var(--navy))",
+        cyan: "hsl(var(--cyan))",
+        violet: "hsl(var(--violet))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

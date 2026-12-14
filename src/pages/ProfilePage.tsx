@@ -144,8 +144,8 @@ export default function ProfilePage() {
       </div>
 
       <AppHeader />
-      <main className="container py-6 max-w-2xl space-y-6">
-        <div className="flex items-center gap-3 animate-fade-in">
+      <main className="container py-8 max-w-5xl grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)] items-start">
+        <div className="flex items-center gap-3 animate-fade-in lg:col-span-2">
           <Link to="/"><Button variant="ghost" size="icon" className="rounded-xl" aria-label="Go back"><ArrowLeft className="w-5 h-5" /></Button></Link>
           <div>
             <h2 className="text-2xl font-bold font-display gradient-text">Profile & Settings</h2>
@@ -154,7 +154,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Avatar & Name */}
-        <Card className="premium-card animate-slide-up">
+        <Card className="premium-card profile-identity overflow-hidden animate-slide-up lg:col-start-1 lg:row-start-2">
           <CardHeader className="pb-4 relative">
             <div className="flex items-center gap-4">
               <label className="relative cursor-pointer group/avatar premium-glow rounded-full">
@@ -162,7 +162,7 @@ export default function ProfilePage() {
                   {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}
                   <AvatarFallback className="text-2xl font-bold bg-primary/10 text-primary font-display">{initials}</AvatarFallback>
                 </Avatar>
-                <div className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover/avatar:opacity-100 flex items-center justify-center transition-opacity">
+                <div className="absolute inset-0 rounded-full bg-navy/60 opacity-0 group-hover/avatar:opacity-100 flex items-center justify-center transition-opacity">
                   {uploadingAvatar ? <Loader2 className="w-5 h-5 text-primary-foreground animate-spin" /> : <Camera className="w-5 h-5 text-primary-foreground" />}
                 </div>
                 <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} disabled={uploadingAvatar} />
@@ -179,7 +179,7 @@ export default function ProfilePage() {
         </Card>
 
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-3 animate-slide-up stagger-1">
+        <div className="profile-stats grid grid-cols-3 gap-3 animate-slide-up stagger-1 lg:col-start-1 lg:row-start-3">
           <div className="stat-3d">
             <div className="p-4 text-center relative">
               <Trophy className="w-5 h-5 mx-auto text-primary mb-1" />
@@ -204,7 +204,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Quick links */}
-        <div className="animate-slide-up stagger-2">
+        <div className="animate-slide-up stagger-2 lg:col-start-1 lg:row-start-4">
           <Link to="/refer"><Card className="modern-card hover:border-primary transition-colors"><CardContent className="p-3 text-center">
             <Gift className="w-5 h-5 mx-auto text-primary mb-1" />
             <p className="text-xs font-medium">Invite friends</p>
@@ -212,13 +212,13 @@ export default function ProfilePage() {
         </div>
 
         {/* Edit Profile */}
-        <Card className="premium-card animate-slide-up stagger-2">
+        <Card className="premium-card animate-slide-up stagger-2 lg:col-start-2 lg:row-start-2 lg:row-span-5">
           <CardHeader className="relative">
             <CardTitle className="text-lg font-display flex items-center gap-2">
               <User className="w-5 h-5 text-primary" /> Edit Profile
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4 relative">
+          <CardContent className="profile-form relative">
             <div className="space-y-2">
               <Label>Display Name</Label>
               <Input value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="Your name" className="rounded-xl h-11" maxLength={50} />
@@ -271,9 +271,9 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        <Separator />
+        <Separator className="lg:hidden" />
 
-        <Button variant="outline" onClick={handleSignOut} className="w-full rounded-xl h-11 gap-2 text-destructive hover:text-destructive hover:bg-destructive/5">
+        <Button variant="outline" onClick={handleSignOut} className="w-full rounded-xl h-11 gap-2 lg:col-start-1 lg:row-start-5 text-destructive hover:text-destructive hover:bg-destructive/5">
           <LogOut className="w-4 h-4" /> Sign Out
         </Button>
       </main>

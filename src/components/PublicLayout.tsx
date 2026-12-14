@@ -37,7 +37,7 @@ export function StartPracticeLink({ children = 'Start OMR Practice', size = 'lg'
 export function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-background flex flex-col">
-      <header className="sticky top-0 z-40 bg-background border-b border-border">
+      <header className="premium-header sticky top-0 z-40 border-b border-border">
         <div className="container flex items-center justify-between h-16 gap-3">
           <Link to="/" className="flex items-center" aria-label="Smart AI OMR Analysis home">
             <img src={logoAsset.url} alt="Smart AI OMR Analysis logo for the online NEET and JEE OMR sheet checker" width={94} height={48} className="h-12 w-auto object-contain rounded-md bg-card" />
@@ -54,10 +54,11 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="flex-1">{children}</main>
-      <footer className="border-t bg-card/50">
+      <footer className="premium-footer border-t">
         <div className="container py-10 grid md:grid-cols-3 gap-8 text-sm">
           <div>
             <div className="font-semibold mb-2">Smart AI OMR Analysis</div>
+            <p className="brand-credit mb-3">POWERED BY SAINI TECHLABS</p>
             <p className="text-muted-foreground">Analyze. Evaluate. Improve. An online OMR checker for NEET practice tests.</p>
           </div>
           <nav aria-label="Footer guides">

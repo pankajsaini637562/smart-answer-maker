@@ -6,3 +6,6 @@
 - This project shares one Cloud environment; independent deployment and account linking are documented prerequisites, not implied by client-side adapters.
 - Keep theme colors and font roles centralized in global CSS and Tailwind; load webfonts in the document head so every page inherits the theme without remote CSS imports.
 - Retire app features through the centralized path gate before mounting their pages, removing navigation and sitemap entries while preserving stored data and existing backend permissions.
+
+- Apply visual upgrades through shared HSL tokens, CSS presentation classes and UI primitives; leave handlers, data queries, routes and permissions unchanged to preserve working workflows.
+- Decorative product artwork must be aria-hidden and non-interactive, with reduced-motion fallbacks, so visual polish cannot imply new capabilities or obscure controls.

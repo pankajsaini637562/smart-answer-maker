@@ -27,3 +27,8 @@
 - [ ] Expand Contact, Privacy and Terms with accurate operational details.
 - [ ] Add review abuse controls and a public reporting path.
 - [ ] Test affected pages, replace the share image, and verify the build.
+
+## Visual-only website upgrade
+- [ ] Upgrade shared theme, navigation, cards and form presentation without changing functionality.
+- [ ] Refine homepage, account and profile composition while preserving all content and actions.
+- [ ] Verify desktop/mobile, reduced motion, existing tests and signed-in workflows where access permits.
