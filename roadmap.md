@@ -29,6 +29,6 @@
 - [ ] Test affected pages, replace the share image, and verify the build.
 
 ## Visual-only website upgrade
-- [ ] Upgrade shared theme, navigation, cards and form presentation without changing functionality.
-- [ ] Refine homepage, account and profile composition while preserving all content and actions.
-- [ ] Verify desktop/mobile, reduced motion, existing tests and signed-in workflows where access permits.
+- [x] Upgrade shared theme, navigation, cards and form presentation without changing functionality.
+- [x] Refine homepage, account and profile composition while preserving all content and actions.
+- [x] Verify desktop/mobile, reduced motion, existing tests and signed-in workflows where access permits. All 69 tests and typecheck pass; public/account navigation and signed-in layouts checked at 1280px and 390px, including settled dark-mode colors. No account data was changed during verification.
